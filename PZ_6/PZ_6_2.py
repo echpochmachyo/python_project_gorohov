@@ -15,8 +15,8 @@ def min_peak(nums):
 nums = []
 print("Вводите целые числа по одному. Для завершения нажмите Enter на пустой строке")
 while True:
-    text = input(f"Введите целое число №{len(nums) + 1}: ")
-    if not text or text.isspace():
+    text = input("Введите целое число: ")
+    if text == "":
         if nums:
             break
         print("Ошибка: введите хотя бы одно число")

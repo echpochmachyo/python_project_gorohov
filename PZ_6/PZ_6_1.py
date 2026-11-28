@@ -12,8 +12,9 @@ def get_odds(nums):
 
 nums = []
 while len(nums) < 10:
+    text = input("Введите целое число: ")
     try:
-        num = int(input(f"Введите целое число №{len(nums) + 1}: "))
+        num = int(text)
     except ValueError:
         print("Ошибка: введите целое число")
         continue
