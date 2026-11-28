@@ -2,26 +2,32 @@
 # Локальный минимум строго меньше обоих соседей.
 
 
-def square_local_minimums(numbers):
-    result = numbers.copy()
-    index = 1
-    while index < len(numbers) - 1:
-        number = numbers[index]
-        if number < numbers[index - 1] and number < numbers[index + 1]:
-            result[index] = number ** 2
-        index += 1
-    return result
+def square_mins(nums):
+    res = nums.copy()
+    i = 1
+    while i < len(nums) - 1:
+        num = nums[i]
+        if num < nums[i - 1] and num < nums[i + 1]:
+            res[i] = num ** 2
+        i += 1
+    return res
 
 
+nums = []
+print("Вводите целые числа по одному. Для завершения нажмите Enter на пустой строке")
 while True:
-    try:
-        numbers = list(map(int, input("Введите целые числа через пробел: ").split()))
-    except ValueError:
-        print("Ошибка: введите целые числа.")
+    text = input(f"Введите целое число №{len(nums) + 1}: ").strip()
+    if not text:
+        if nums:
+            break
+        print("Ошибка: введите хотя бы одно число")
         continue
 
-    if numbers:
-        break
-    print("Ошибка: введите хотя бы одно число.")
+    try:
+        num = int(text)
+    except ValueError:
+        print("Ошибка: введите целое число")
+        continue
+    nums.append(num)
 
-print("Результат:", square_local_minimums(numbers))
+print("Результат:", square_mins(nums))
