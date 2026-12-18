@@ -5,9 +5,7 @@
 path = input("Введите полное имя файла: ")
 print("Исходная строка:", path)
 
-# Сначала отделяем имя файла, чтобы пропустить точки в именах каталогов.
-filename = path.replace("\\", "/").rsplit("/", 1)[-1]
-dot_index = filename.rfind(".")
-extension = filename[dot_index + 1:] if dot_index > 0 else ""
+dot_index = path.rfind(".")
+extension = path[dot_index + 1:] if dot_index > 0 else ""
 
 print("Расширение файла:", extension)
