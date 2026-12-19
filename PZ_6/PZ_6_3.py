@@ -1,6 +1,8 @@
 # Возвести в квадрат все локальные минимумы списка.
 # Локальный минимум строго меньше обоих соседей.
 
+from random import randint
+
 
 def square_mins(nums):
     res = nums.copy()
@@ -14,20 +16,10 @@ def square_mins(nums):
 
 
 nums = []
-print("Вводите целые числа по одному (для завершения нажмите Enter)")
-while True:
-    text = input("Введите целое число: ")
-    if text == "":
-        if nums:
-            break
-        print("Ошибка: введите хотя бы одно число")
-        continue
-
-    try:
-        num = int(text)
-    except ValueError:
-        print("Ошибка: введите целое число")
-        continue
+while len(nums) < 10:
+    num = randint(-20, 20)
     nums.append(num)
+
+print("Исходный список:", nums)
 
 print("Результат:", square_mins(nums))
